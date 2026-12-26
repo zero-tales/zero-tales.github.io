@@ -149,7 +149,7 @@
       var o = ghosts[i], b = o.sec.getBoundingClientRect();
       if (b.bottom < -200 || b.top > innerHeight + 200) continue;
       var p = clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1) - 0.5;
-      o.g.style.transform = 'translate3d(0,' + (p * -120).toFixed(1) + 'px,0)'; /* flat drift, no tilt */
+      /* logos stay static: ghost marks do not move */
     }
   };
 

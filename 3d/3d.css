@@ -45,3 +45,7 @@
   .js .rv{transform:none;transition:none}
   [data-tilt]{transition:none}
 }
+
+/* logos are static: no draw-in animation */
+.dr{animation:none!important;stroke-dashoffset:0!important}
+.d3g{transform:none!important}
