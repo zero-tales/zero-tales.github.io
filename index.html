@@ -530,7 +530,6 @@ h2{font-size:clamp(34px,5.4vw,84px)}
         <a class="pill" href="#start" data-go="start">Start your story</a>
         <a class="pill ghost" href="#handover" data-go="handover">See the 12-month handover</a>
       </div>
-      <p class="hint">Move your cursor over the mark, or click it. The story keeps flowing.</p>
     </div>
     <div class="mark" id="mark" role="img" aria-label="The Zero Tales mark: two open arcs. Dots stream from the end of the right arc and flow back into the left one, like a story that outlives its teller">
       <svg viewBox="0 0 700 700" style="overflow:visible"><circle id="hG" cx="303" cy="646" r="26" fill="#EE8F78" opacity="0"/><path id="hL" class="dr" pathLength="1" d="M303 54A300 300 0 0 0 303 646" fill="none" stroke="#D9563A" stroke-width="36" stroke-linecap="round"/><g id="hR"><path class="dr" pathLength="1" d="M397 54A300 300 0 0 1 650 350" fill="none" stroke="#F8F9FA" stroke-width="36" stroke-linecap="round"/><g id="hP"></g></g></svg>
@@ -861,7 +860,7 @@ if(fine){document.documentElement.classList.add('fine');var cur=$('#cur'),cx=-40
   cur.classList.toggle('t',!!lab);cur.textContent=lab||'';cur.classList.toggle('h',!lab&&!!e.target.closest('a,button,input,label'))});}
 
 /* arcs */
-var hP=$('#hP'),hG=$('#hG'),hPs=[],burst=0,reduceM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var hP=$('#hP'),hG=$('#hG'),hPs=[],burst=0,reduceM=true;
 for(var hi=0;hi<16;hi++){var hc=document.createElementNS('http://www.w3.org/2000/svg','circle');hc.setAttribute('fill','#F8F9FA');hP.appendChild(hc);hPs.push(hc)}
 var hMk=$('#mark');if(hMk)hMk.addEventListener('click',function(){burst=1});
 function hDots(t,open,mx){var sp=.06+Math.abs(mx)*.1+open*.08+burst*.35,g=0;
@@ -882,10 +881,10 @@ function frame(t){
   var mq=$('#mq'),half=mq.scrollWidth/2;if(half)mq.style.transform='translateX('+(-((scrollY*.7+(reduce?0:t*.025))%half))+'px)';
   var open=Math.min(1,scrollY/(innerHeight*.9));
   var idle=reduce?0:Math.sin(t/1500)*10;
-  setArc('h',14+open*90+idle+Math.abs(mx)*24,mx*-26,my*18,mx*10);hDots(t,open,mx);
-  setArc('n',p*60,0,0,0);
+  setArc('h',14,0,0,0);if(!window.__hd){window.__hd=1;hDots(0,0,0)}
+  setArc('n',0,0,0,0);
   var fr=foot.getBoundingClientRect(),fv=Math.min(1,Math.max(0,(innerHeight-fr.top)/Math.max(1,fr.height)));
-  setArc('f',(1-fv)*120+6,0,0,0);
+  setArc('f',6,0,0,0);
   bar.style.setProperty('--p',p.toFixed(4));
   if(!reduce)requestAnimationFrame(frame)
 }
