@@ -17,7 +17,8 @@
   /* ---------- 1. the mark as a solid object ---------- */
   var mark = document.getElementById('mark');
   var stage = null;
-  if (mark && mark.querySelector('svg')) {
+  var FLAT_MARK = true; /* the logo stays flat: no extrusion, tilt or rings */
+  if (!FLAT_MARK && mark && mark.querySelector('svg')) {
     var front = mark.querySelector('svg');
     var grp = document.createElementNS(NS, 'g');
     grp.id = 'hAll';
@@ -148,7 +149,7 @@
       var o = ghosts[i], b = o.sec.getBoundingClientRect();
       if (b.bottom < -200 || b.top > innerHeight + 200) continue;
       var p = clamp((innerHeight - b.top) / (innerHeight + b.height), 0, 1) - 0.5;
-      o.g.style.transform = 'perspective(900px) translate3d(0,' + (p * -120).toFixed(1) + 'px,' + (p * 80).toFixed(1) + 'px) rotateY(' + (o.dir * p * 38).toFixed(1) + 'deg) rotateX(' + (p * 14).toFixed(1) + 'deg)';
+      o.g.style.transform = 'translate3d(0,' + (p * -120).toFixed(1) + 'px,0)'; /* flat drift, no tilt */
     }
   };
 
