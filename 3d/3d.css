@@ -1,0 +1,47 @@
+/* Zero Tales 3D layer. Pure CSS 3D + canvas, no libraries. */
+
+/* ---- hero stage: the mark becomes a solid object ---- */
+.mark{position:relative;perspective:1100px;perspective-origin:50% 45%}
+.mark .st{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.mark .st>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:visible}
+.mark .ex{pointer-events:none;filter:brightness(.42) saturate(1.1)}
+.mark .ex.e2{filter:brightness(.5) saturate(1.1)}
+.mark .ex.e3{filter:brightness(.58) saturate(1.1)}
+.mark .ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;border:2px dashed rgba(248,249,250,.26);transform-style:preserve-3d}
+.mark .ring.r1{width:104%;height:104%;margin:-52% 0 0 -52%;transform:translateZ(-70px) rotateX(72deg);animation:rs1 38s linear infinite}
+.mark .ring.r2{width:92%;height:92%;margin:-46% 0 0 -46%;border-color:rgba(217,86,58,.45);transform:translateZ(60px) rotateX(72deg);animation:rs2 26s linear infinite}
+@keyframes rs1{to{transform:translateZ(-70px) rotateX(72deg) rotateZ(360deg)}}
+@keyframes rs2{to{transform:translateZ(60px) rotateX(72deg) rotateZ(-360deg)}}
+.mark .floor{position:absolute;left:8%;right:8%;bottom:-9%;height:16%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(217,86,58,.38),rgba(217,86,58,0));filter:blur(8px);transform:translateZ(-160px) rotateX(78deg);opacity:.9}
+
+/* particle field behind the hero copy */
+.hero .field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* ---- 3D scroll reveals ---- */
+.js .rv{transform:perspective(1100px) translate3d(0,34px,-70px) rotateX(11deg);transform-origin:50% 100%;
+  transition:transform 1.05s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{transform:none}
+
+/* ---- tilt cards (the live brief poster) ---- */
+[data-tilt]{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;will-change:transform}
+[data-tilt].on{transition:transform .08s linear,box-shadow .3s}
+[data-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 55%);mix-blend-mode:soft-light}
+[data-tilt].on::after{opacity:1}
+
+/* ---- depth parallax: big ghost marks drift behind sections ---- */
+.d3g{position:absolute;pointer-events:none;z-index:0;width:min(62vw,720px);aspect-ratio:1;opacity:.07;will-change:transform}
+.d3g svg{width:100%;height:100%;overflow:visible}
+
+@media(max-width:820px){
+  .hero .grid{grid-template-columns:minmax(0,1fr)}
+  .mark{width:min(78vw,280px);height:min(78vw,280px);max-width:none;margin-bottom:8px}
+  .mark .ring.r1{width:100%;height:100%;margin:-50% 0 0 -50%}
+  .mark .ex{filter:brightness(.45)}
+}
+@media(prefers-reduced-motion:reduce){
+  .mark .ring{animation:none}
+  .js .rv{transform:none;transition:none}
+  [data-tilt]{transition:none}
+}
