@@ -133,6 +133,7 @@
       if (!sec || !document.getElementById('zt')) return;
       if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
       sec.style.isolation = 'isolate';
+      sec.style.overflowX = 'clip';
       var g = document.createElement('div');
       g.className = 'd3g'; g.setAttribute('aria-hidden', 'true');
       g.style[d[1]] = '2%'; g.style.top = '8%';
